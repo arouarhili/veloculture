@@ -1,0 +1,285 @@
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes cardIn {
+  from { opacity: 0; transform: translateY(32px) scale(0.96); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes spinBadge {
+  from { transform: rotate(0deg) scale(1); }
+  50%  { transform: rotate(180deg) scale(1.3); }
+  to   { transform: rotate(360deg) scale(1); }
+}
+
+@keyframes bounceIcon {
+  0%, 100% { transform: translateY(0px); }
+  30%       { transform: translateY(-10px); }
+  60%       { transform: translateY(-4px); }
+}
+
+/* ── Section ─────────────────────────────────────────────── */
+
+.section {
+  padding: 90px 0 80px;
+  background: linear-gradient(160deg, #edfbf1 0%, #f5fff8 50%, #eaf4fb 100%);
+  position: relative;
+  overflow: hidden;
+}
+
+/* ── Header ──────────────────────────────────────────────── */
+
+.header {
+  text-align: center;
+  margin-bottom: 52px;
+  animation: fadeUp 0.6s ease both;
+}
+
+.sectionLabel {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  color: #1a7a30;
+  background: rgba(30, 140, 58, 0.1);
+  padding: 6px 16px;
+  border-radius: 100px;
+  margin-bottom: 14px;
+}
+
+.title {
+  font-family: var(--font-display);
+  font-size: clamp(28px, 3.5vw, 44px);
+  font-weight: 700;
+  color: #0a2e14;
+  margin-bottom: 12px;
+  letter-spacing: -0.5px;
+}
+
+.subtitle {
+  font-size: 15px;
+  color: #3d6b49;
+  max-width: 440px;
+  margin: 0 auto;
+  line-height: 1.7;
+}
+
+/* ── Grid ────────────────────────────────────────────────── */
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+/* ── Card ────────────────────────────────────────────────── */
+
+.card {
+  background: #fff;
+  border-radius: 20px;
+  overflow: hidden;
+  border: 1px solid rgba(30, 140, 58, 0.1);
+  animation: cardIn 0.6s ease both;
+  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+  cursor: pointer;
+  position: relative;
+}
+
+.card:nth-child(2) {
+  border: 2px solid #e8a020;
+  transform: translateY(-6px);
+  box-shadow: 0 12px 40px rgba(232, 160, 32, 0.15);
+  animation-delay: 0.1s;
+}
+
+.card:nth-child(3) { animation-delay: 0.2s; }
+
+.card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 24px 56px rgba(30, 140, 58, 0.14);
+  border-color: rgba(30, 140, 58, 0.3);
+}
+
+.card:nth-child(2):hover {
+  transform: translateY(-14px);
+  box-shadow: 0 24px 56px rgba(232, 160, 32, 0.2);
+}
+
+/* icon bounces on card hover */
+.card:hover .bikeIcon {
+  animation: bounceIcon 0.6s ease forwards;
+}
+
+/* price badge spins on card hover */
+.card:hover .priceBadge {
+  animation: spinBadge 0.6s ease forwards;
+}
+
+/* image zooms on hover */
+.card:hover .bikeImg {
+  transform: scale(1.06);
+}
+
+/* ── Popular badge ───────────────────────────────────────── */
+
+.popularBadge {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  z-index: 2;
+  background: #e8a020;
+  color: #fff;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  padding: 4px 12px;
+  border-radius: 100px;
+  text-transform: uppercase;
+}
+
+/* ── Image ───────────────────────────────────────────────── */
+
+.imageBox {
+  height: 210px;
+  overflow: hidden;
+  position: relative;
+  background: #f0f4f8;
+}
+
+.bikeImg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.45s ease;
+}
+
+/* ── Body ────────────────────────────────────────────────── */
+
+.body {
+  padding: 20px 20px 22px;
+}
+
+.topRow {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: 8px;
+  gap: 8px;
+}
+
+.bikeIcon {
+  font-size: 26px;
+  display: inline-block;
+  transform-origin: center;
+  flex-shrink: 0;
+}
+
+/* price badge — spins on card hover */
+.priceBadge {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 2px;
+  background: rgba(30, 140, 58, 0.08);
+  border-radius: 100px;
+  padding: 5px 12px;
+  transform-origin: center;
+  flex-shrink: 0;
+}
+
+.card:nth-child(2) .priceBadge {
+  background: rgba(232, 160, 32, 0.1);
+}
+
+.priceCur {
+  font-size: 10px;
+  font-weight: 700;
+  color: #1a7a30;
+  align-self: flex-start;
+  margin-top: 2px;
+}
+
+.card:nth-child(2) .priceCur { color: #9a6010; }
+
+.priceVal {
+  font-size: 20px;
+  font-weight: 700;
+  color: #1a7a30;
+  line-height: 1;
+}
+
+.card:nth-child(2) .priceVal { color: #9a6010; }
+
+.priceDay {
+  font-size: 10px;
+  color: #6aad7a;
+}
+
+.bikeName {
+  font-family: var(--font-display);
+  font-size: 19px;
+  font-weight: 700;
+  color: #0a2e14;
+  margin-bottom: 6px;
+}
+
+.bikeDesc {
+  font-size: 13px;
+  color: #5a7d62;
+  line-height: 1.6;
+  margin-bottom: 18px;
+}
+
+/* ── Features list ───────────────────────────────────────── */
+
+.feats {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+}
+
+.feat {
+  font-size: 11px;
+  font-weight: 500;
+  color: #1a7a30;
+  background: #edfbf1;
+  padding: 4px 10px;
+  border-radius: 100px;
+}
+
+/* ── Button ──────────────────────────────────────────────── */
+
+.btnRent {
+  width: 100%;
+  padding: 12px;
+  border-radius: 100px;
+  border: none;
+  background: #1e8c3a;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity 0.2s, transform 0.15s, box-shadow 0.2s;
+  box-shadow: 0 4px 16px rgba(30, 140, 58, 0.28);
+}
+
+.card:nth-child(2) .btnRent {
+  background: #e8a020;
+  box-shadow: 0 4px 16px rgba(232, 160, 32, 0.3);
+}
+
+.btnRent:hover {
+  opacity: 0.88;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(30, 140, 58, 0.35);
+}
+
+/* ── Responsive ──────────────────────────────────────────── */
+
+@media (max-width: 860px) {
+  .grid { grid-template-columns: 1fr; max-width: 420px; margin: 0 auto; }
+  .card:nth-child(2) { transform: none; }
+}

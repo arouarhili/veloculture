@@ -1,0 +1,255 @@
+/* ── Navbar ────────────────────────────────────────────────── */
+.navbar {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 1000;
+  padding: 0;
+  transition: background 0.4s ease, box-shadow 0.4s ease, backdrop-filter 0.4s ease;
+  background: transparent;
+}
+
+/* scrolled state */
+.scrolled {
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  box-shadow: 0 2px 24px rgba(46, 192, 96, 0.1), 0 1px 0 rgba(46, 192, 96, 0.12);
+}
+
+/* top green line — appears on scroll */
+.navbar::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, #2ec060, #1a6ef7, #2ec060);
+  background-size: 200%;
+  animation: shimmerLine 3s linear infinite;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.5s ease;
+}
+.scrolled::before { transform: scaleX(1); }
+
+@keyframes shimmerLine {
+  0%   { background-position: 0% 0%; }
+  100% { background-position: 200% 0%; }
+}
+
+/* ── Inner ─────────────────────────────────────────────────── */
+.inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 30px;
+  gap: 24px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* ── Logo ──────────────────────────────────────────────────── */
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  text-decoration: none;
+  flex-shrink: 0;
+}
+
+.logoIcon {
+  font-size: 24px;
+  display: inline-block;
+  animation: logoBob 3s ease-in-out infinite;
+  transition: transform 0.3s ease;
+}
+.logo:hover .logoIcon {
+  animation: logoSpin 0.6s ease forwards;
+}
+@keyframes logoBob {
+  0%,100% { transform: rotate(0deg)   translateY(0); }
+  25%      { transform: rotate(-8deg)  translateY(-2px); }
+  75%      { transform: rotate(8deg)   translateY(-2px); }
+}
+@keyframes logoSpin {
+  0%   { transform: rotate(0deg)   scale(1); }
+  50%  { transform: rotate(-20deg) scale(1.2); }
+  100% { transform: rotate(0deg)   scale(1); }
+}
+
+.logoText {
+  font-family: 'Cormorant Garamond', 'Georgia', serif;
+  font-size: 20px;
+  font-weight: 700;
+  color: #0a2e14;
+  letter-spacing: -0.3px;
+  transition: color 0.3s;
+}
+.scrolled .logoText { color: #0a2e14; }
+.navbar:not(.scrolled) .logoText { color: #0f172a; }
+
+/* ── Nav links ─────────────────────────────────────────────── */
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex: 1;
+  justify-content: center;
+}
+
+.navLink {
+  position: relative;
+  font-size: 14px;
+  font-weight: 500;
+  color: #334155;
+  text-decoration: none;
+  padding: 6px 12px;
+  border-radius: 8px;
+  transition: color 0.25s, background 0.25s;
+  white-space: nowrap;
+}
+
+/* underline animation */
+.navLink::after {
+  content: '';
+  position: absolute;
+  bottom: 2px; left: 12px; right: 12px;
+  height: 2px;
+  background: linear-gradient(90deg, #2ec060, #1a6ef7);
+  border-radius: 2px;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+.navLink:hover { color: #1a9448; background: rgba(46, 192, 96, 0.07); }
+.navLink:hover::after { transform: scaleX(1); }
+
+/* ── Actions ───────────────────────────────────────────────── */
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.btnOutline {
+  font-size: 13px;
+  font-weight: 500;
+  color: #334155;
+  text-decoration: none;
+  padding: 7px 14px;
+  border-radius: 10px;
+  border: 1.5px solid #d1d5db;
+  background: transparent;
+  transition: border-color 0.25s, color 0.25s, background 0.25s, transform 0.2s;
+  white-space: nowrap;
+}
+.btnOutline:hover {
+  border-color: #2ec060;
+  color: #1a9448;
+  background: rgba(46, 192, 96, 0.06);
+  transform: translateY(-1px);
+}
+
+.btnPrimary {
+  font-size: 13px;
+  font-weight: 600;
+  color: #fff;
+  text-decoration: none;
+  padding: 8px 18px;
+  border-radius: 50px;
+  background: #2ec060;
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.2s;
+  white-space: nowrap;
+  box-shadow: 0 4px 14px rgba(46, 192, 96, 0.35);
+}
+/* shimmer on button */
+.btnPrimary::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(120deg, transparent 30%, rgba(255,255,255,0.22) 50%, transparent 70%);
+  transform: translateX(-100%);
+  transition: transform 0.5s ease;
+}
+.btnPrimary:hover::after { transform: translateX(100%); }
+.btnPrimary:hover {
+  background: #22a855;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 22px rgba(46, 192, 96, 0.42);
+}
+.btnPrimary:active { transform: translateY(0); }
+
+/* ── Burger (mobile) ───────────────────────────────────────── */
+.burger {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  width: 36px; height: 36px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 4px;
+  border-radius: 8px;
+  transition: background 0.2s;
+}
+.burger:hover { background: rgba(46, 192, 96, 0.1); }
+
+.burger span {
+  display: block;
+  height: 2px;
+  background: #334155;
+  border-radius: 2px;
+  transition: transform 0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94), opacity 0.25s ease, width 0.3s ease;
+  transform-origin: center;
+}
+.burger span:nth-child(1) { width: 100%; }
+.burger span:nth-child(2) { width: 75%; }
+.burger span:nth-child(3) { width: 100%; }
+
+/* burger → X when open */
+.open ~ .burger span:nth-child(1),
+.burger.active span:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+}
+.open ~ .burger span:nth-child(2),
+.burger.active span:nth-child(2) {
+  opacity: 0; width: 0;
+}
+.open ~ .burger span:nth-child(3),
+.burger.active span:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
+}
+
+/* ── Responsive ────────────────────────────────────────────── */
+@media (max-width: 860px) {
+  .burger { display: flex; }
+
+  .nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    height: 100vh;
+    background: rgba(255, 255, 255, 0.97);
+    backdrop-filter: blur(20px);
+    flex-direction: column;
+    justify-content: center;
+    gap: 12px;
+    transform: translateX(-100%);
+    transition: transform 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    z-index: 999;
+  }
+  .nav.open { transform: translateX(0); }
+
+  .navLink {
+    font-size: 20px;
+    padding: 12px 28px;
+  }
+
+  .actions { display: none; }
+}
+
+@media (max-width: 600px) {
+  .inner { padding: 12px 20px; }
+}
